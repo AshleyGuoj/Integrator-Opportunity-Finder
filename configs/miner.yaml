@@ -1,0 +1,144 @@
+serper_api_key: "${SERPER_API_KEY}"
+ollama_model: "llama3"
+states: ["CA","TX","IL","NY","FL","OH","MI","PA","GA","NC"]  # 扩展到主要制造业州
+industries: ["retail","manufacturing","cold chain","3PL"]
+
+query_sets:
+  # 1. 中小型集成商项目发现 - 按州和行业
+  geo_industry:
+    - "warehouse automation system integrator California project 2025"
+    - "warehouse automation system integrator Texas project 2025"
+    - "warehouse automation system integrator Illinois project 2025"
+    - "warehouse automation system integrator New York project 2025"
+    - "warehouse automation system integrator Florida project 2025"
+    - "warehouse automation system integrator Ohio project 2025"
+    - "3PL automation integrator California project awarded"
+    - "3PL automation integrator Texas project awarded"
+    - "3PL automation integrator Illinois project awarded"
+    - "retail warehouse automation integrator California contract"
+    - "retail warehouse automation integrator Texas contract"
+    - "retail warehouse automation integrator Illinois contract"
+    - "manufacturing warehouse automation integrator California partnership"
+    - "manufacturing warehouse automation integrator Texas partnership"
+    - "manufacturing warehouse automation integrator Illinois partnership"
+    - "cold chain warehouse automation integrator California RFP"
+    - "cold chain warehouse automation integrator Texas RFP"
+    - "cold chain warehouse automation integrator Illinois RFP"
+    - "mid-sized warehouse automation integrator project California"
+    - "mid-sized warehouse automation integrator project Texas"
+    - "mid-sized warehouse automation integrator project Illinois"
+  
+  # 2. 合作与决策信号词 - 发现合作机会
+  coop_project:
+    - "warehouse automation integrator partnership 2025"
+    - "warehouse automation system integrator contract awarded 2025"
+    - "warehouse automation RFP system integrator 2025"
+    - "robotics system integrator project bid 2025"
+    - "warehouse automation integrator collaboration news"
+    - "automation system integrator tender 2025"
+    - "warehouse robotics implementation project integrator"
+    - "supply chain automation integrator partnership"
+    - "distribution center automation integrator project"
+    - "fulfillment center automation system integrator"
+    - "warehouse automation integrator decision maker"
+    - "automation project director warehouse integrator"
+  
+  # 3. 目标中小型集成商跟踪
+  list_driven:
+    # 已知中小型集成商
+    - "Bastian Solutions project awarded 2025"
+    - "Bastian Solutions partnership contract"
+    - "Advanced Intralogistics warehouse automation project"
+    - "Advanced Intralogistics contract awarded"
+    - "RoviSys warehouse automation project 2025"
+    - "RoviSys automation contract news"
+    - "enVista warehouse robotics project 2025"
+    - "enVista automation partnership"
+    - "Automation Group warehouse system integrator 2025"
+    - "Automation Group robotics project news"
+    - "Conveyco Technologies warehouse automation project"
+    - "Conveyco Technologies partnership news"
+    - "Numina Group warehouse automation contract"
+    - "Numina Group robotics integration project"
+    - "Matthews Automation Solutions warehouse project"
+    - "Matthews Automation Solutions partnership"
+    - "OPEX Corporation warehouse automation project"
+    - "OPEX Corporation material handling contract"
+    - "AMH Material Handling automation project"
+    - "AMH Material Handling warehouse partnership"
+    - "Peach State Integrated Technologies project"
+    - "Peach State automation contract awarded"
+    - "Viastore Systems warehouse automation partnership"
+    - "Viastore Systems North America project"
+    - "Wynright Corporation warehouse automation"
+    - "Wynright automation integration project"
+    # 潜在中小型集成商发现
+    - "warehouse automation integrator 50-500 employees"
+    - "mid-market warehouse automation company"
+    - "regional warehouse automation integrator"
+    - "local warehouse automation system integrator"
+    - "independent warehouse automation company"
+
+fetch:
+  per_query_limit: 25     # 增加抓取量以发现更多集成商
+  deep_process_top_k: 20  # 深度处理更多结果
+  sleep_between_articles_sec: 2
+
+filters:
+  # 排除大型集成商和竞争对手
+  exclude_giants: [
+    "Dematic","Swisslog","Honeywell Intelligrated","KION","SSI Schäfer",
+    "TGW","Knapp","Fortna","MHS","Daifuku","Amazon Robotics",
+    "Locus Robotics","6 River Systems","GreyOrange","Fetch Robotics",
+    "Berkshire Grey","inVia Robotics","Zebra Technologies","Manhattan Associates"
+  ]
+  min_article_chars: 300
+  # 排除非集成商相关内容
+  exclude_keywords: [
+    "new warehouse construction","warehouse development","real estate",
+    "property development","warehouse lease","warehouse sale",
+    "warehouse staffing","warehouse jobs","warehouse space",
+    "industrial real estate","logistics real estate"
+  ]
+
+# 中小型集成商识别标准
+integrator_criteria:
+  size_indicators:
+    - "50-500 employees"
+    - "10M-100M revenue"
+    - "mid-sized"
+    - "regional"
+    - "independent"
+    - "family-owned"
+  decision_maker_titles:
+    - "Director"
+    - "VP"
+    - "Vice President"
+    - "Manager"
+    - "Integration"
+    - "Robotics"
+    - "Supply Chain"
+    - "Operations"
+    - "Engineering"
+  cooperation_signals:
+    - "partnership"
+    - "collaboration"
+    - "RFP"
+    - "tender"
+    - "bid"
+    - "awarded"
+    - "contract"
+    - "project"
+
+scoring_weights:
+  budget_present: 25      # 提高预算权重
+  company_verified: 20    # 提高公司验证权重
+  contact_present: 25     # 提高联系人权重
+  automation_explicit: 15
+  bid_open_or_partnering: 25  # 提高合作开放权重
+  shuttle_keywords: 10
+
+output:
+  weekly_excel: true
+  excel_dir: "outputs"
+  master_filename_prefix: "warehouse_integrator_opportunities" 
